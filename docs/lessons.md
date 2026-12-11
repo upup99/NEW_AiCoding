@@ -7,3 +7,9 @@
 - **已固化护栏**：
   - 所有金融计算公式提前写入 `docs/domain-math.md`，强制落在 `src/lib/finance/` 纯函数并通过 `vitest` 覆盖边界测试。
   - 全站视觉与品牌名收口至 `src/app/globals.css` 与 `src/config/site.ts`，避免硬编码散落。
+
+## 2026-12-11 — M1 专栏系统与 Turbopack 边界复盘
+- **问题 1**：Client Component（`ArticleListClient.tsx`）直接从含 `fs` 的 `articles.ts` 导入常量导致浏览器打包报错。
+  - **已固化措施**：严格拆分为浏览器安全的 `src/lib/content/schema.ts`（常量/类型/纯函数）与服务端专用的 `src/lib/content/articles.ts`（`fs` 读取）。
+- **问题 2**：Windows + pnpm 环境下 Turbopack 为外部包 `next-mdx-remote` 创建 NTFS Junction 触发权限错误。
+  - **已固化措施**：在 `next.config.ts` 中声明 `transpilePackages: ["next-mdx-remote"]`，避免符号链接依赖并保证本地/沙箱构建一致通过。
