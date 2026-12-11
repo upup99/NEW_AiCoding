@@ -17,3 +17,7 @@
 ## 2026-12-11 — M2 React 19 本地持久化与门禁复盘
 - **问题**：在 `useEffect` 内同步 `setState` 读取 `localStorage` 触发 React 19 ESLint 规则 `react-hooks/set-state-in-effect`。
   - **已固化措施**：抽象出基于 `useSyncExternalStore` + Zod 校验的通用持久化 Hook `src/lib/storage/usePersistedState.ts`，彻底避免 SSR 水合不一致与级联渲染，同时供 M2（FIRE）与 M3（再平衡）复用。
+
+## 2026-12-11 — M3 & M4 复利成效与配置细节收尾
+- **复利验证**：M3 直接复用了 M2 抽象的 `usePersistedState` Hook 与 Zod 导入/导出工具，配合 `docs/domain-math.md` 先行编写纯函数与单测，实现了首次 `pnpm verify` 零报错全绿通过。
+- **消除工具链噪音**：将 `vitest.config.ts` 升级为显式 ESM 格式 `vitest.config.mts`，消除了 Vite 未来版本原生加载器的 CJS/ESM 警告，让门禁日志保持极致干净。

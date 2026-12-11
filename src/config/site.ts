@@ -1,6 +1,7 @@
 export const siteConfig = {
   name: "青木财务花园",
   englishName: "Qingmu FIRE Garden",
+  url: "https://example.com",
   tagline: "理性积累，温和自由 —— 面向中国职场人的 FIRE 路径、财富管理与 A股配置数字花园",
   description:
     "记录可落地的中国本土 FIRE 实践、大类资产配置与 A股宽基/红利思考，提供隐私友好的本地财务规划与再平衡小工具。",
