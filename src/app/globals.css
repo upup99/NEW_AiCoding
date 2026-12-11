@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #faf8f3;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f2efe7;
+  --brand-primary: #2f6b55;
+  --brand-primary-hover: #245443;
+  --brand-soft: #e8f1ec;
+  --accent-amber: #c47b2b;
+  --accent-terracotta: #b84a39;
+  --ink-primary: #1f2421;
+  --ink-secondary: #525c56;
+  --ink-muted: #7e8882;
+  --border-warm: #e6e0d4;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: var(--brand-primary-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-amber-warm: var(--accent-amber);
+  --color-terracotta: var(--accent-terracotta);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-border-warm: var(--border-warm);
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family:
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  min-height: 100vh;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
