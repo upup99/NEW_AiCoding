@@ -94,8 +94,8 @@ export default function HomePage() {
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand">
                   <Compass className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <span className="rounded-full bg-subtle px-3 py-1 text-xs font-medium text-ink-secondary">
-                  旗舰工具 #1 · M2 即将上线
+                <span className="rounded-full bg-brand-soft px-3 py-1 text-xs font-medium text-brand">
+                  旗舰工具 #1 · 已上线
                 </span>
               </div>
               <h3 className="mt-5 text-xl font-semibold text-ink transition-colors group-hover:text-brand">
@@ -112,7 +112,7 @@ export default function HomePage() {
             </div>
 
             <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand">
-              <span>查看工具规划与数学模型</span>
+              <span>立即开始测算</span>
               <ArrowRight
                 className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                 aria-hidden="true"

@@ -35,3 +35,21 @@
    - 颜色必须使用 `globals.css` 定义的语义 Token，数字必须使用 `tabular-nums`。
    - 不得在页面里硬编码站点名称或作者名，统一从 `src/config/site.ts` 读取。
 5. **复利原则（Compound）**：每当发现一次本可避免的错误或架构踩坑，优先补充一条单元测试、类型约束或记录到 `docs/lessons.md`，而不是只靠口头记住。
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

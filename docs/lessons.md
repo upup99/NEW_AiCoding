@@ -13,3 +13,7 @@
   - **已固化措施**：严格拆分为浏览器安全的 `src/lib/content/schema.ts`（常量/类型/纯函数）与服务端专用的 `src/lib/content/articles.ts`（`fs` 读取）。
 - **问题 2**：Windows + pnpm 环境下 Turbopack 为外部包 `next-mdx-remote` 创建 NTFS Junction 触发权限错误。
   - **已固化措施**：在 `next.config.ts` 中声明 `transpilePackages: ["next-mdx-remote"]`，避免符号链接依赖并保证本地/沙箱构建一致通过。
+
+## 2026-12-11 — M2 React 19 本地持久化与门禁复盘
+- **问题**：在 `useEffect` 内同步 `setState` 读取 `localStorage` 触发 React 19 ESLint 规则 `react-hooks/set-state-in-effect`。
+  - **已固化措施**：抽象出基于 `useSyncExternalStore` + Zod 校验的通用持久化 Hook `src/lib/storage/usePersistedState.ts`，彻底避免 SSR 水合不一致与级联渲染，同时供 M2（FIRE）与 M3（再平衡）复用。
